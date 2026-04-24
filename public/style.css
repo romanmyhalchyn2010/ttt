@@ -1,0 +1,141 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background: #0f0f1a;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #e2e8f0;
+}
+
+h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #f1f5f9;
+}
+
+/* ── Board ─────────────────────────────────────────── */
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  border: 2px solid #334155;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cell {
+  width: 100px;
+  height: 100px;
+  background: #1e293b;
+  border: none;
+  border-right: 2px solid #334155;
+  border-bottom: 2px solid #334155;
+  color: inherit;
+  font-size: 2.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* remove right border on last column */
+.cell:nth-child(3n) {
+  border-right: none;
+}
+
+/* remove bottom border on last row */
+.cell:nth-child(n+7) {
+  border-bottom: none;
+}
+
+.cell:hover:not(:disabled) {
+  background: #273549;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+/* symbol colors */
+.cell.x {
+  color: #3b82f6;
+}
+
+.cell.o {
+  color: #ef4444;
+}
+
+/* scale pop when a symbol is placed */
+@keyframes pop {
+  0%   { transform: scale(0.5); opacity: 0.4; }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+.cell.placed {
+  animation: pop 0.2s ease-out forwards;
+}
+
+/* ── Status text ───────────────────────────────────── */
+
+#status {
+  font-size: 1.15rem;
+  min-height: 1.6em;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+}
+
+/* ── Buttons ───────────────────────────────────────── */
+
+#find-game-btn,
+#play-again-btn {
+  padding: 0.75rem 2.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+#find-game-btn {
+  background: #3b82f6;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+}
+
+#find-game-btn:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+#find-game-btn:active {
+  transform: translateY(0);
+}
+
+#play-again-btn {
+  background: #1e293b;
+  color: #94a3b8;
+  border: 2px solid #334155;
+}
+
+#play-again-btn:hover {
+  background: #273549;
+  color: #e2e8f0;
+}
